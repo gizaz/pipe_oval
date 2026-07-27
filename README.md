@@ -1,85 +1,61 @@
-# Android app workspace
+# Оценка ремонтопригодности труб
 
-This workspace is ready to host an Android project.
+Android-приложение на Kotlin + Jetpack Compose для расчетной оценки дефектов труб.
 
-## Local environment
+## Методы в приложении
 
-Android Studio is installed at:
+- Овальность
+- Поверхностные дефекты
+- Вмятины
 
-```powershell
-C:\Program Files\Android\Android Studio
+На первом экране отображается список методов оценки. Каждый метод открывает отдельный экран ввода данных, расчета и вывода результата.
+
+## Где находится логика
+
+- `app/src/main/java/com/example/pipeassessment/MainActivity.kt` - экраны приложения, поля ввода, кнопки и карточки результатов.
+- `app/src/main/java/com/example/pipeassessment/OvalityCalculator.kt` - расчет овальности.
+- `app/src/main/java/com/example/pipeassessment/SurfaceDefectCalculator.kt` - расчет поверхностных дефектов.
+- `app/src/main/java/com/example/pipeassessment/DentCalculator.kt` - расчет вмятин.
+- `app/src/main/res/drawable/` - иконка, фон главного экрана и логотип.
+- `scripts/android-env.cmd` и `scripts/android-env.ps1` - настройка путей Android SDK, Java и Python.
+
+Подробные пояснения по расчетам находятся в файле:
+
+```text
+docs/CALCULATIONS.md
 ```
 
-Android SDK is installed at:
+## Сборка APK
 
-```powershell
-C:\Users\user\AppData\Local\Android\Sdk
-```
-
-To enable Android tools in the current PowerShell session, run:
-
-```powershell
-.\scripts\android-env.ps1
-```
-
-If PowerShell blocks local scripts, use Command Prompt instead:
+Открой командную строку в папке проекта:
 
 ```bat
+cd "C:\Users\user\Documents\Android app"
 scripts\android-env.cmd
+gradlew.bat assembleDebug
 ```
 
-Then check:
+Готовый APK:
 
-```powershell
+```text
+app\build\outputs\apk\debug\app-debug.apk
+```
+
+## Среда
+
+Скрипт `scripts/android-env.cmd` прописывает:
+
+- `ANDROID_HOME`
+- `ANDROID_SDK_ROOT`
+- `JAVA_HOME`
+- `PYTHON_HOME`
+- пути к `java`, `adb`, `python`, `py`
+
+Проверка:
+
+```bat
 java -version
 adb version
+python --version
+py --version
 ```
-
-## Recommended stack
-
-- Kotlin
-- Jetpack Compose
-- Gradle wrapper from a generated Android Studio project
-- Minimum SDK: 26 or newer unless the app needs older Android versions
-
-## Current app
-
-The project now contains a Kotlin + Jetpack Compose Android app for pipe assessment.
-
-Screens:
-
-1. Method selection screen with the "Овальность" button.
-2. Ovality input and calculation screen.
-
-Implemented ovality inputs:
-
-- Dmax, mm
-- Dmin, mm
-- tн, mm
-- tф, mm
-- Dн, mm
-- p, MPa
-- Δt, °C
-- strength class: К52, К56, К60, К65, Х56, Х60, Х65, Х70, Х80
-
-The result shows:
-
-- "Ремонтопригоден" when actual ovality is less than or equal to allowed ovality.
-- "Вырезать" when the condition is not met.
-
-## Working with Codex
-
-Good prompts for this workspace:
-
-- "Create a Kotlin Jetpack Compose Android project here."
-- "Add a login screen and run the build."
-- "Review the current Android code for bugs."
-- "Connect this app to a REST API."
-- "Add tests for the ViewModel."
-
-For app creation, the fastest path is usually:
-
-1. Create a new Android Studio project in this folder.
-2. Use Kotlin and Jetpack Compose.
-3. Commit the generated baseline.
-4. Ask Codex to implement screens, navigation, storage, API calls, and tests step by step.
